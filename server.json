@@ -1,0 +1,48 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.subrail-ai/mcp-virtual-card-ai-topup",
+  "description": "AI subscription fulfillment & 72h rechargeable virtual card MCP server with key-free dry runs.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/subrail-ai/mcp-virtual-card-ai-topup",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@subrail/mcp-server",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "SUBRAIL_API_KEY",
+          "description": "Optional SubRail API key (sk_test_* routes to sandbox; omit for key-free public catalog, BIN telemetry, and dry-run tools).",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "SUBRAIL_ALLOW_LIVE_SPEND",
+          "description": "Must be explicitly set to 'true' before any spend-bearing write tool may execute against a live SubRail API key.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "false"
+        },
+        {
+          "name": "SUBRAIL_MAX_SPEND_USD",
+          "description": "Local per-operation maximum USD spend guardrail enforced before any write request is sent.",
+          "isRequired": false,
+          "isSecret": false,
+          "default": "50"
+        },
+        {
+          "name": "SUBRAIL_BASE_URL",
+          "description": "Optional API base URL override (defaults to sandbox or production endpoint based on SUBRAIL_API_KEY).",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

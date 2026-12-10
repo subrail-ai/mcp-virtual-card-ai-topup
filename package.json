@@ -1,0 +1,49 @@
+{
+  "name": "@subrail/mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "mcpName": "io.github.subrail-ai/mcp-virtual-card-ai-topup",
+  "description": "Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail MCP server (zero dependencies).",
+  "bin": {
+    "subrail-mcp": "bin/subrail-mcp.mjs",
+    "mcp-virtual-card-ai-topup": "bin/subrail-mcp.mjs"
+  },
+  "exports": {
+    ".": "./src/server.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "SKILL.md",
+    "server.json",
+    "README.md",
+    "README.zh-CN.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT",
+  "scripts": {
+    "start": "node bin/subrail-mcp.mjs",
+    "test": "node --test test/mcp.test.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/subrail-ai/mcp-virtual-card-ai-topup.git"
+  },
+  "homepage": "https://subrailapi.com",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "virtual-card",
+    "ai-subscription",
+    "fulfillment",
+    "subrail",
+    "cursor",
+    "chatgpt",
+    "claude"
+  ]
+}
