@@ -26,6 +26,9 @@
     "node": ">=20.0.0"
   },
   "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "start": "node bin/subrail-mcp.mjs",
     "test": "node --test test/mcp.test.mjs"
