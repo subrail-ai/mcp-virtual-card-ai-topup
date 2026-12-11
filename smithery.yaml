@@ -1,0 +1,35 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      subrailApiKey:
+        type: string
+        title: SubRail API Key (Optional)
+        description: Optional SubRail API key (sk_test_* for sandbox, sk_live_* for live). Leave empty for key-free public catalog, BIN telemetry, and dry-run tools.
+      subrailMaxSpendUsd:
+        type: number
+        default: 50
+        title: Max Spend USD Guardrail
+        description: Local hard spend cap per write operation in USD (enforced before any request is sent).
+      subrailAllowLiveSpend:
+        type: boolean
+        default: false
+        title: Allow Live Spend
+        description: Must be explicitly true to allow spend-bearing writes on sk_live_* keys.
+  commandFunction: |-
+    (config) => {
+      const env = {
+        SUBRAIL_MAX_SPEND_USD: String(config?.subrailMaxSpendUsd ?? 50),
+        SUBRAIL_ALLOW_LIVE_SPEND: config?.subrailAllowLiveSpend === true ? 'true' : 'false'
+      };
+      if (config?.subrailApiKey) {
+        env.SUBRAIL_API_KEY = String(config.subrailApiKey);
+      }
+      return {
+        command: 'node',
+        args: ['bin/subrail-mcp.mjs'],
+        env
+      };
+    }
+  exampleConfig: {}

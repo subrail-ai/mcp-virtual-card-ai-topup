@@ -1,6 +1,6 @@
 {
   "name": "@subrail/mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "mcpName": "io.github.subrail-ai/mcp-virtual-card-ai-topup",
   "description": "Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail MCP server (zero dependencies).",
