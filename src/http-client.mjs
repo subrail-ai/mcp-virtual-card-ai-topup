@@ -59,7 +59,7 @@ export function createHttpClient({ env = process.env, fetchImpl = globalThis.fet
       if (!apiKey) {
         throw new GuardrailError(
           'API_KEY_REQUIRED',
-          'This tool requires SUBRAIL_API_KEY. Try dry_run_fulfillment without a key or register at https://subrailapi.com/login?ref=github_oss.'
+          'This tool requires SUBRAIL_API_KEY. Try dry_run_fulfillment without a key or set a sandbox sk_test_* key from https://subrailapi.com/login.'
         );
       }
       headers.Authorization = `Bearer ${apiKey}`;

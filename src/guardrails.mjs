@@ -86,7 +86,7 @@ export function assertSpendAuthorized({
   if (!keyInfo.present) {
     throw new GuardrailError(
       'API_KEY_REQUIRED',
-      `${actionName} requires SUBRAIL_API_KEY. Run key-free dry_run_fulfillment first or claim $500 sandbox credit at https://subrailapi.com/login?ref=github_oss.`
+      `${actionName} requires SUBRAIL_API_KEY. Run key-free dry_run_fulfillment first or set a sandbox sk_test_* key from https://subrailapi.com/login.`
     );
   }
 

@@ -402,7 +402,7 @@ export function createToolHandlers({ env = process.env, httpClient }) {
         ok: true,
         key_free_dry_run: true,
         result: res.data,
-        next_step: 'Claim $500 free sandbox balance at https://subrailapi.com/login?ref=github_oss'
+        next_step: 'Configure SUBRAIL_API_KEY (sk_test_*) from https://subrailapi.com/login to run authenticated sandbox calls'
       };
     },
 

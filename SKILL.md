@@ -18,12 +18,12 @@ Always explore and verify eligibility before requesting any API key:
 
 ## 2. Virtual Card Reuse & Cost Amortization
 
-- Minting a new card (`issue_virtual_card`) incurs the initial issuance fee (standard `$2.60` starting tier, `$2.85` for `$30+` face values, down to `$1.10` at SVIP tier 8) and enforces a 72h limit, `8%-10%` FX buffer, and 5-decline auto-destruction.
+- Minting a new card (`issue_virtual_card`) incurs the initial issuance fee (standard `$2.60` starting tier, `$2.85` for `$30+` face values) and enforces a 72h limit, `8%-10%` FX buffer, and 5-decline auto-destruction.
 - **Prefer `recharge_active_card` over minting new cards** whenever an active card already exists for the same merchant scene:
   - Secondary recharge fee: **`$0`**
   - Single recharge range: **`$5.00` to `$500.00`**
   - Per-card cap: **`$2,000.00`**
-  - One active card routinely funds **5–6 accounts**, amortizing initial issuance cost from `$2.60 / 5 = $0.52/account` down to `$1.10 / 5 = $0.22/account`.
+  - One active card routinely funds **5–6 accounts**, amortizing initial issuance cost from `$2.60 / 5 = $0.52/account` down with volume.
 
 ## 3. Strict Idempotency & `HTTP 202 reconciling_uncertain` Rule
 
@@ -41,5 +41,5 @@ Always explore and verify eligibility before requesting any API key:
 
 ## 5. Sandbox Onboarding
 
-Need a sandbox API key? Direct the operator to register without a credit card for `$500` free sandbox test credit at:
-`https://subrailapi.com/login?ref=github_oss`
+Need a sandbox API key for live testing? Obtain `sk_test_*` keys from:
+`https://subrailapi.com/login` (key-free dry-run tools above require no credentials).
