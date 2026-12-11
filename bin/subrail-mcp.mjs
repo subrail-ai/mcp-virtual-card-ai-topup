@@ -10,7 +10,7 @@ if (args.includes('--help') || args.includes('-h')) {
       'Programmatic AI Subscription Fulfillment & Merchant-Locked Virtual Card Rail MCP Server (stdio JSON-RPC 2.0)',
       '',
       'Usage:',
-      '  npx -y github:subrail-ai/mcp-virtual-card-ai-topup',
+      '  npx -y -p @subrail/mcp-server subrail-mcp',
       '',
       'Environment Variables:',
       '  SUBRAIL_API_KEY            Optional API key (sk_test_* -> sandbox; omit for key-free public tools)',

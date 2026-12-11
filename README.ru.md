@@ -21,6 +21,26 @@
 - **Zero-Auth инструменты**: `list_ai_catalog`, `recommend_card_scene`, `dry_run_fulfillment` работают без API-ключей.
 - **Защита расходов**: лимит `SUBRAIL_MAX_SPEND_USD` (по умолчанию `50`), блокировка live-ключей без `SUBRAIL_ALLOW_LIVE_SPEND=true` и автоматическая очистка секретов в `stderr`.
 
+## Быстрая настройка (`mcpServers`)
+
+```json
+{
+  "mcpServers": {
+    "subrail": {
+      "command": "npx",
+      "args": ["-y", "-p", "@subrail/mcp-server", "subrail-mcp"],
+      "env": {
+        "SUBRAIL_API_KEY": "sk_test_optional_for_writes",
+        "SUBRAIL_MAX_SPEND_USD": "50",
+        "SUBRAIL_ALLOW_LIVE_SPEND": "false"
+      }
+    }
+  }
+}
+```
+
+Получить бесплатный баланс **$500 и ключ песочницы `sk_test_*`** по email (без привязки карты): <https://subrailapi.com/login?lang=ru&utm_source=github_mcp>
+
 ```bash
 npm test
 ```

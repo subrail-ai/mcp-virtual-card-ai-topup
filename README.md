@@ -64,8 +64,8 @@
 {
   "mcpServers": {
     "subrail": {
-      "command": "node",
-      "args": ["/path/to/mcp-virtual-card-ai-topup/bin/subrail-mcp.mjs"],
+      "command": "npx",
+      "args": ["-y", "-p", "@subrail/mcp-server", "subrail-mcp"],
       "env": {
         "SUBRAIL_API_KEY": "sk_test_optional_for_writes",
         "SUBRAIL_MAX_SPEND_USD": "50",
@@ -75,6 +75,15 @@
   }
 }
 ```
+
+Or install globally from npm:
+
+```bash
+npm install -g @subrail/mcp-server
+subrail-mcp --help
+```
+
+Need a sandbox API key for write tools (`issue_virtual_card`, `recharge_active_card`, `fulfill_ai_subscription`)? Sign up with email (no card required) to claim **$500 free sandbox credits (`sk_test_*`)**: <https://subrailapi.com/login?lang=en&utm_source=github_mcp>
 
 Run tests locally:
 

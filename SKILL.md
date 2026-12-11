@@ -41,5 +41,7 @@ Always explore and verify eligibility before requesting any API key:
 
 ## 5. Sandbox Onboarding
 
-Need a sandbox API key for live testing? Obtain `sk_test_*` keys from:
-`https://subrailapi.com/login` (key-free dry-run tools above require no credentials).
+Need a sandbox API key for live testing? Obtain `sk_test_*` keys ($500 free sandbox balance, no card required) from:
+`https://subrailapi.com/login?lang=en&utm_source=github_mcp` (key-free dry-run tools above require no credentials).
+
+Quick start via npm: `npx -y -p @subrail/mcp-server subrail-mcp --help`

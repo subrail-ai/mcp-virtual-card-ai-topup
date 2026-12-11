@@ -28,6 +28,26 @@
 - **生产密钥默认写锁定**：`sk_live_*` 密钥默认禁止触发扣费写工具，需显式配置 `SUBRAIL_ALLOW_LIVE_SPEND=true`。
 - **响应与日志自动脱敏**：`src/redaction.mjs` 自动擦除所有 `sk_*` 与 Bearer 凭据。
 
+## 快速配置（`mcpServers`）
+
+```json
+{
+  "mcpServers": {
+    "subrail": {
+      "command": "npx",
+      "args": ["-y", "-p", "@subrail/mcp-server", "subrail-mcp"],
+      "env": {
+        "SUBRAIL_API_KEY": "sk_test_optional_for_writes",
+        "SUBRAIL_MAX_SPEND_USD": "50",
+        "SUBRAIL_ALLOW_LIVE_SPEND": "false"
+      }
+    }
+  }
+}
+```
+
+如需运行开卡、直充等写工具，免绑卡邮箱注册即可领 **$500 沙箱测试额度与 `sk_test_*` 密钥**：<https://subrailapi.com/login?utm_source=github_mcp>
+
 ## 本地测试
 
 ```bash
